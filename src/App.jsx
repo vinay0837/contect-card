@@ -1,63 +1,78 @@
-import React, { useState } from 'react'
-
+import React, { useState } from "react";
+import Card from "./Card";
 
 const App = () => {
-  const [name, setName] = useState('')
-  const [num, setNum] = useState('')
+  const [name, setName] = useState("");
+  const [image, setImage] = useState("");
+  const [role, setRole] = useState("");
 
-  const [alluser, setAlluser] = useState([])
 
+  const [allUser, setAllUser] = useState([]);
 
-  const submitHandler = (e)=>{
-    e.preventDefault()
+  
+
+  const submitHandler = (e) => {
+    e.preventDefault();
+    console.log("form submited");
+
+  setAllUser((prev) => [...prev, {name, image, role}]);
+
+    setName("");
+    setImage("");
+    setRole("");
+  };
+
+  const deleteHandler = (idx)=>{
     
-
-setAlluser(prev => [...prev,{name,num}])
-    console.log({name,num})
-    
-
-    setName('')
-    setNum('')
-  }
+  setAllUser(prev => prev.filter((elem, index)=>{
+    return index !== idx
+  }))
+}
+  
+  
 
   return (
-    <div>
-      <form onSubmit={(e)=>{
-        submitHandler(e)
-      }}>
-        <input type="text"
-      required
-      value={name}
-      placeholder='Enter Name'
-      onChange={(e)=>{
-        console.log('Typing Name...')
-      setName(e.target.value)
-      }}
-       />
-
-      <input type="tel" 
-      required
-      value={num}
-      placeholder='Enter Number'
-      onChange={(e)=>{
-        console.log('Typing Number...')
-        setNum(e.target.value)
-      }}
-       />
-
-       <button>Submit</button>
-      </form>
-    {alluser.map((user,index)=>{
- return <div className='flex items-center justify-between text-2xl px-7 h-15 w-100 bg-gray-800 mt-2 rounded-3xl'>
-  <h1>{user.name}</h1>
-  <h1>{user.num}</h1>
- </div>
-
-    })}
-      
-    </div>
+    <div className="">
+      <form className="flex justify-evenly px-5 mt-5 text-2xl"
+        onSubmit={(e) => {
+          submitHandler(e);
+        }}
+      >
+        <input className="border rounded-md text-center"
+          onChange={(e) => {
+            setName(e.target.value);
+          }}
+          type="text"
+          value={name}
+          placeholder="Enter name"
+        />
+        <input className="border rounded-md text-center"
+          onChange={(e) => {
+            setImage(e.target.value);
+          }}
+          type="text"
+          value={image}
+          placeholder="Enter Image URL"
+        />
+        <input className="border rounded-md text-center"
+          onChange={(e) => {
+            setRole(e.target.value);
+          }}
+          type="text"
+          value={role}
+          placeholder="Your Role"
+        />
     
-  )
-}
+        <button className="bg-blue-600 px-4 py-3 rounded-2xl font-semibold cursor-pointer">Create User</button>
+      </form>
 
-export default App
+ <div className="px-2 py-8 gap-1 flex flex-wrap">
+  {allUser.map((elem,idx)=>{
+    return <Card idx={idx} elem={elem} deleteHandler={deleteHandler}/>
+  })}
+ </div>
+    </div>
+  );
+};
+
+export default App;
